@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "myShopApp",
-    "slug": "myShopApp",
+    "name": "GiantChemistApp",
+    "slug": "GiantChemistApp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myshopapp",
+    "scheme": "GiantChemistApp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.joshichandan.GiantChemistApp"
     },
     "web": {
       "output": "static",
@@ -43,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d4a6fb44-d932-4475-a592-f24868822b2b"
+      }
     }
   }
 }
