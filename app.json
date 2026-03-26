@@ -4,12 +4,13 @@
     "slug": "GiantChemistApp",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/gaint-logo1.jpg",
     "scheme": "GiantChemistApp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.joshichandan.GiantChemistApp"
     },
     "android": {
       "adaptiveIcon": {
@@ -48,7 +49,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "d4a6fb44-d932-4475-a592-f24868822b2b"
+        "projectId": "050ff7df-ab4f-4750-9a86-04116e969fe5"
       }
     }
   }

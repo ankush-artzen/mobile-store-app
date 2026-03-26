@@ -20,6 +20,7 @@ const MAPPING = {
   'cart.fill': 'shopping-cart',
   'square.grid.2x2.fill': 'apps',
   'magnifyingglass': 'search',
+  'person.fill': 'person',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
 } as IconMapping;

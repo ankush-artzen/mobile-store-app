@@ -49,47 +49,99 @@
 //     backgroundColor: "#fff",
 //   },
 // });
-import { useFocusEffect } from "expo-router";
-import { useRef, useState } from "react";
-import { BackHandler, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { WebView } from "react-native-webview";
+// import NoInternet from "@/components/ui/noInternet";
+// import { SHOP_URLS } from "@/constants/shopUrls";
+// import NetInfo from "@react-native-community/netinfo";
+// import { useFocusEffect } from "expo-router";
+// import { useEffect, useRef, useState } from "react";
+// import { BackHandler, StyleSheet } from "react-native";
+// import { SafeAreaView } from "react-native-safe-area-context";
+// import { WebView } from "react-native-webview";
 
+// export default function HomeScreen() {
+//   const webViewRef = useRef<WebView>(null);
+//   const [canGoBack, setCanGoBack] = useState(false);
+//   const [isConnected, setIsConnected] = useState(true);
+
+//   // 🌐 Check internet connection
+//   useEffect(() => {
+//     const unsubscribe = NetInfo.addEventListener((state) => {
+//       setIsConnected(state.isConnected ?? false);
+//     });
+
+//     return () => unsubscribe();
+//   }, []);
+
+//   // 🔙 Handle Android back button
+//   useFocusEffect(() => {
+//     const onBackPress = () => {
+//       if (canGoBack) {
+//         webViewRef.current?.goBack();
+//         return true;
+//       }
+//       return false;
+//     };
+
+//     const subscription = BackHandler.addEventListener(
+//       "hardwareBackPress",
+//       onBackPress,
+//     );
+
+//     return () => subscription.remove();
+//   });
+
+//   // ❌ Offline UI
+//   if (!isConnected) {
+//     return (
+//       <NoInternet
+//         onRetry={() => {
+//           NetInfo.fetch().then((state) => {
+//             setIsConnected(state.isConnected ?? false);
+//           });
+//         }}
+//       />
+//     );
+//   }
+
+//   // 🌍 WebView UI
+//   return (
+//     <SafeAreaView style={styles.container}>
+//       <WebView
+//         ref={webViewRef}
+//         source={{ uri: SHOP_URLS.home }}
+//         javaScriptEnabled
+//         domStorageEnabled
+//         onNavigationStateChange={(navState) => {
+//           setCanGoBack(navState.canGoBack);
+//         }}
+//       />
+//     </SafeAreaView>
+//   );
+// }
+
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//   },
+//   center: {
+//     flex: 1,
+//     justifyContent: "center",
+//     alignItems: "center",
+//   },
+//   text: {
+//     fontSize: 18,
+//     marginBottom: 10,
+//   },
+// });
+import CustomWebView from "@/components/ui/WebView";
 import { SHOP_URLS } from "@/constants/shopUrls";
-
+import { HOME_ONLY_LOCK } from "@/utils/cartChekout";
+import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 export default function HomeScreen() {
-  const webViewRef = useRef<WebView>(null);
-  const [canGoBack, setCanGoBack] = useState(false);
-
-  // 🔙 Handle Android back button
-  useFocusEffect(() => {
-    const onBackPress = () => {
-      if (canGoBack) {
-        webViewRef.current?.goBack();
-        return true; // prevent app exit
-      }
-      return false; // exit app if no history
-    };
-
-    const subscription = BackHandler.addEventListener(
-      "hardwareBackPress",
-      onBackPress,
-    );
-
-    return () => subscription.remove();
-  });
-
   return (
     <SafeAreaView style={styles.container}>
-      <WebView
-        ref={webViewRef}
-        source={{ uri: SHOP_URLS.home }}
-        javaScriptEnabled
-        domStorageEnabled
-        onNavigationStateChange={(navState) => {
-          setCanGoBack(navState.canGoBack);
-        }}
-      />
+      <CustomWebView uri={SHOP_URLS.home} injectedJS={HOME_ONLY_LOCK} />
     </SafeAreaView>
   );
 }

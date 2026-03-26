@@ -5,4 +5,5 @@ export const SHOP_URLS = {
   products: `${SHOP_BASE_URL}/collections/all`,
   cart: `${SHOP_BASE_URL}/cart`,
   search: `${SHOP_BASE_URL}/search`,
+  login: `${SHOP_BASE_URL}/account/login`,
 } as const;
