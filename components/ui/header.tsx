@@ -88,15 +88,12 @@
 //     zIndex: 1,
 //   },
 // });
-import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import {
-  ActivityIndicator,
   StyleSheet,
   Text,
-  TouchableOpacity,
-  View,
+  View
 } from "react-native";
 
 export type HeaderProps = {
@@ -129,13 +126,13 @@ export default function Header({
         </Text>
 
         {/* Refresh Button */}
-        <TouchableOpacity onPress={onRefresh} style={styles.refreshButton}>
+        {/* <TouchableOpacity onPress={onRefresh} style={styles.refreshButton}>
           {loading ? (
             <ActivityIndicator size="small" color="#fff" />
           ) : (
             <Ionicons name="refresh" size={18} color="#fff" />
           )}
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </LinearGradient>
 
       {/* Optional subtle loader bar */}

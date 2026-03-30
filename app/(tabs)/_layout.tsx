@@ -26,7 +26,7 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen
+      {/* <Tabs.Screen
         name="search"
         options={{
           title: "Search",
@@ -34,7 +34,7 @@ export default function TabLayout() {
             <IconSymbol size={28} name="magnifyingglass" color={color} />
           ),
         }}
-      />
+      /> */}
       <Tabs.Screen
         name="products"
         options={{
@@ -59,6 +59,19 @@ export default function TabLayout() {
           title: "Account",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={28} name="person.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="support"
+        options={{
+          title: "Support",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol
+              size={28}
+              name="questionmark.circle.fill"
+              color={color}
+            />
           ),
         }}
       />

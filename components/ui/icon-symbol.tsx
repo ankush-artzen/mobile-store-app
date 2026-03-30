@@ -21,6 +21,7 @@ const MAPPING = {
   'square.grid.2x2.fill': 'apps',
   'magnifyingglass': 'search',
   'person.fill': 'person',
+  'questionmark.circle.fill': 'help',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
 } as IconMapping;

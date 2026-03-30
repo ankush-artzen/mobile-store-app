@@ -1,5 +1,5 @@
-export const SHOP_BASE_URL = "http://giantchemistharbourtown.com.au";
-
+export const SHOP_BASE_URL = "https://giantchemistharbourtown.com.au";
+// export const SHOP_BASE_URL = "https://ankush-work.myshopify.com";
 export const SHOP_URLS = {
   home: SHOP_BASE_URL,
   products: `${SHOP_BASE_URL}/collections/all`,

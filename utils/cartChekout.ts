@@ -1,65 +1,134 @@
-export const HOME_ONLY_LOCK = `
+export const CART_NAVIGATION_LOCK_SCRIPT = `
 (function() {
-
   function isHome(url) {
-    if (!url) return true;
-
     url = url.toLowerCase();
 
     return (
-      url === "/" ||
-      url.endsWith("/") ||
-      url.includes("/home") ||
-      url === window.location.origin.toLowerCase() + "/"
+      url === window.location.origin.toLowerCase() ||   // https://domain.com
+      url === window.location.origin.toLowerCase() + '/' || // https://domain.com/
+      url.endsWith('/home') ||
+      url === '/'
     );
   }
 
-  function forceHome() {
-    const current = window.location.href;
+  function enforceRestriction() {
+    const currentUrl = window.location.href.toLowerCase();
 
-    if (!isHome(current)) {
-      console.log("🚫 Blocked:", current);
-      window.location.href = "/";
+    if (isHome(currentUrl)) {
+      console.log("🚫 Homepage blocked:", currentUrl);
+
+      // ✅ Redirect back to cart
+      window.location.href = '/cart';
     }
   }
 
-  function blockClicks() {
-    document.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", function(e) {
-        const href = link.href;
+  // 🔁 Run on load
+  enforceRestriction();
 
-        if (!isHome(href)) {
-          e.preventDefault();
-          e.stopPropagation();
-          forceHome();
-        }
-      });
-    });
+  // 🔁 Handle SPA navigation
+  const pushState = history.pushState;
+  history.pushState = function() {
+    pushState.apply(history, arguments);
+    setTimeout(enforceRestriction, 100);
+  };
+
+  const replaceState = history.replaceState;
+  history.replaceState = function() {
+    replaceState.apply(history, arguments);
+    setTimeout(enforceRestriction, 100);
+  };
+
+  // 🔁 Back/forward
+  window.addEventListener('popstate', enforceRestriction);
+
+  // 🔁 Click interception (only block homepage links)
+  document.addEventListener('click', function(e) {
+    let el = e.target;
+
+    while (el && el.tagName !== 'A') {
+      el = el.parentElement;
+    }
+
+    if (el && el.href) {
+      const url = el.href.toLowerCase();
+
+      if (isHome(url)) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        console.log("🚫 Blocked homepage click:", url);
+
+        window.location.href = '/cart';
+      }
+    }
+  }, true);
+
+})();
+`;
+export const ACCOUNT_NAVIGATION_LOCK_SCRIPT = `
+(function() {
+  function isHome(url) {
+    url = url.toLowerCase();
+    const origin = window.location.origin.toLowerCase();
+
+    return (
+      url === origin ||
+      url === origin + '/' ||
+      url.endsWith('/home') ||
+      url === '/'
+    );
   }
 
-  // 🔥 Override navigation APIs
-  const originalPushState = history.pushState;
+  function enforceRestriction() {
+    const currentUrl = window.location.href.toLowerCase();
+
+    if (isHome(currentUrl)) {
+      console.log("🚫 Homepage blocked:", currentUrl);
+
+      // Redirect to account instead
+      window.location.href = '/account/login?return_url=/cart';
+    }
+  }
+
+  // Run on load
+  enforceRestriction();
+
+  // Handle SPA navigation
+  const pushState = history.pushState;
   history.pushState = function() {
-    originalPushState.apply(this, arguments);
-    setTimeout(forceHome, 50);
+    pushState.apply(history, arguments);
+    setTimeout(enforceRestriction, 100);
   };
-
-  const originalReplaceState = history.replaceState;
+  const replaceState = history.replaceState;
   history.replaceState = function() {
-    originalReplaceState.apply(this, arguments);
-    setTimeout(forceHome, 50);
+    replaceState.apply(history, arguments);
+    setTimeout(enforceRestriction, 100);
   };
 
-  window.addEventListener("popstate", forceHome);
+  // Back/forward navigation
+  window.addEventListener('popstate', enforceRestriction);
 
-  // Run everything
-  setInterval(forceHome, 500); // continuous check (important for Shopify)
-  blockClicks();
+  // Click interception
+  document.addEventListener('click', function(e) {
+    let el = e.target;
 
-  const observer = new MutationObserver(blockClicks);
-  observer.observe(document.body, { childList: true, subtree: true });
+    while (el && el.tagName !== 'A') {
+      el = el.parentElement;
+    }
 
-  console.log("🏠 Home lock active");
+    if (el && el.href) {
+      const url = el.href.toLowerCase();
+
+      if (isHome(url)) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        console.log("🚫 Blocked homepage click:", url);
+
+        window.location.href = '/account/login';
+      }
+    }
+  }, true);
 
 })();
 `;
