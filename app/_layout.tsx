@@ -1,44 +1,13 @@
-// import {
-//   DarkTheme,
-//   DefaultTheme,
-//   ThemeProvider,
-// } from "@react-navigation/native";
-// import { Stack } from "expo-router";
-// import { StatusBar } from "expo-status-bar";
-// import "react-native-reanimated";
-
-// import { useColorScheme } from "@/hooks/use-color-scheme";
-
-// export const unstable_settings = {
-//   anchor: "(tabs)",
-// };
-
-// export default function RootLayout() {
-//   const colorScheme = useColorScheme();
-
-//   return (
-//     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-//       <Stack>
-//         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-//         <Stack.Screen
-//           name="modal"
-//           options={{ presentation: "modal", title: "Modal" }}
-//         />
-//       </Stack>
-//       <StatusBar style="auto" />
-//     </ThemeProvider>
-//   );
-// }
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
-
-import { useColorScheme } from "@/hooks/use-color-scheme";
 
 import { useEffect, useState } from "react";
 import {
@@ -49,6 +18,15 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
 
 export const unstable_settings = {
   anchor: "(tabs)",
@@ -90,70 +68,6 @@ export default function RootLayout() {
     }
   };
 
-  // 🔄 Loading
-  // if (loading) {
-  //   return (
-  //     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-  //       <ActivityIndicator size="large" />
-  //       {/* <Text>C...</Text> */}
-  //     </View>
-  //   );
-  // }
-  // if (loading) {
-  //   return (
-  //     <View style={styles.splashContainer}>
-  //       {/* Logo / App Name */}
-  //       <Text style={styles.logo}>Giant Chemist</Text>
-
-  //       {/* Subtitle */}
-  //       <Text style={styles.tagline}>Fast • Simple • Reliable</Text>
-
-  //       {/* Loader */}
-  //       <ActivityIndicator size="large" color="#fff" />
-
-  //       {/* Optional bottom text */}
-  //       <Text style={styles.footer}>Loading...</Text>
-  //     </View>
-  //   );
-  // }
-  // // 🚫 Block ONLY if API says down
-  // if (isDown) {
-  //   return (
-  //     <View
-  //       style={{
-  //         flex: 1,
-  //         justifyContent: "center",
-  //         alignItems: "center",
-  //         padding: 20,
-  //       }}
-  //     >
-  //       <Text style={{ fontSize: 18, fontWeight: "bold", marginBottom: 10 }}>
-  //         App Unavailable
-  //       </Text>
-
-  //       <Text style={{ textAlign: "center", color: "gray", marginBottom: 20 }}>
-  //         {message}
-  //       </Text>
-
-  //       <Button title="Retry" onPress={checkServer} />
-  //     </View>
-  //   );
-  // }
-
-  // // ✅ Normal App
-  // return (
-  //   <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-  //     <Stack>
-  //       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-  //       <Stack.Screen
-  //         name="modal"
-  //         options={{ presentation: "modal", title: "Modal" }}
-  //       />
-  //     </Stack>
-  //     <StatusBar style="auto" />
-  //   </ThemeProvider>
-  // );
-  // }
   if (loading) {
     return (
       <View style={styles.splashContainer}>

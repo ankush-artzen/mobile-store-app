@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "713704222154",
+    "project_id": "giantchemist-cf4be",
+    "storage_bucket": "giantchemist-cf4be.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:713704222154:android:f760ed3cb22a5cd370f333",
+        "android_client_info": {
+          "package_name": "com.joshichandan.GiantChemistApp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqmO03n9kdn-i1lhK-m3hEYduutqTY7C4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

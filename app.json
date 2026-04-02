@@ -5,30 +5,54 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/gaint-logo1.jpg",
-    "scheme": "GiantChemistApp",
+
+    "scheme": "giantchemistapp",
+
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.joshichandan.GiantChemistApp"
     },
+
     "android": {
+      "package": "com.joshichandan.GiantChemistApp",
+      "googleServicesFile": "./google-services.json",
+
+      "permissions": ["INTERNET"],
+
+      "usesCleartextTraffic": true,
+
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "permissions": ["INTERNET"],
-        "usesCleartextTraffic": true,
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "package": "com.joshichandan.GiantChemistApp"
+
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "giantchemistharbourtown.com.au"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
+
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
+
     "plugins": [
       "expo-router",
       [
@@ -42,16 +66,32 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/gaint-logo1.jpg",
+          "sounds": ["./assets/sounds/notifications.wav"],
+          "color": "#ffffff",
+          "androidMode": "default",
+          "androidCollapsedTitle": "New Notification",
+          "androidChannelId": "default",
+          "androidChannelName": "Default Channel",
+          "androidChannelDescription": "A default channel"
+        }
+      ],
+      "expo-secure-store"
     ],
+
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
+
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "050ff7df-ab4f-4750-9a86-04116e969fe5"
+        "projectId": "a2905d8b-4835-420d-a743-d3220c0130cb"
       }
     }
   }

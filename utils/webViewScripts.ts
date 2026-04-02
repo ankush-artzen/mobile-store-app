@@ -118,13 +118,18 @@ export const HIDE_FOOTER_SCRIPT = `
     // 🚫 Skip checkout
     if (url.includes('checkout')) return;
 
-    // ✅ IMMEDIATE HIDE - This runs before DOM is fully loaded
+    // ✅ Elements to hide (footer + header actions)
     const selectors = [
+      // FOOTER
       'footer',
       '.footer',
       '#footer',
       '.shopify-section-footer',
-      '[role="contentinfo"]'
+      '[role="contentinfo"]',
+
+      // HEADER ACTIONS (NEW 🔥)
+      '.site-header-actions',
+      '.site-header-actions__account-link'
     ];
 
     function isImportant(el) {
@@ -132,7 +137,7 @@ export const HIDE_FOOTER_SCRIPT = `
 
       const className = el.className?.toLowerCase() || '';
 
-      // 🛡️ Protect important UI only (not everything)
+      // 🛡️ Protect important UI
       if (
         className.includes('cart') ||
         className.includes('drawer') ||
@@ -145,16 +150,15 @@ export const HIDE_FOOTER_SCRIPT = `
       return false;
     }
 
-    function hideFooters() {
+    function hideElements() {
       selectors.forEach(selector => {
         document.querySelectorAll(selector).forEach(el => {
           if (!el) return;
           if (isImportant(el)) return;
 
-          // ✅ Force hide with multiple methods
           el.style.setProperty('display', 'none', 'important');
-          
-          // Also hide any parent sections that might contain only the footer
+
+          // Hide empty parent section
           let parent = el.parentElement;
           while (parent && parent.classList) {
             if (parent.classList.contains('shopify-section')) {
@@ -171,25 +175,23 @@ export const HIDE_FOOTER_SCRIPT = `
       });
     }
 
-    // 🚀 CRITICAL: Hide immediately if elements already exist
+    // 🚀 Run immediately
     if (document.documentElement) {
-      hideFooters();
+      hideElements();
     }
 
-    // Run on DOMContentLoaded and load
-    document.addEventListener('DOMContentLoaded', hideFooters);
-    window.addEventListener('load', hideFooters);
-    
-    // Also run after a short delay to catch lazy-loaded footers
-    setTimeout(hideFooters, 0);
-    setTimeout(hideFooters, 100);
-    setTimeout(hideFooters, 500);
+    document.addEventListener('DOMContentLoaded', hideElements);
+    window.addEventListener('load', hideElements);
 
-    // Observe dynamic changes
+    setTimeout(hideElements, 0);
+    setTimeout(hideElements, 100);
+    setTimeout(hideElements, 500);
+
+    // 👀 Observe DOM changes
     let timeout;
     const observer = new MutationObserver(() => {
       clearTimeout(timeout);
-      timeout = setTimeout(hideFooters, 50); // Faster response
+      timeout = setTimeout(hideElements, 50);
     });
 
     if (document.body) {
@@ -198,7 +200,6 @@ export const HIDE_FOOTER_SCRIPT = `
         subtree: true
       });
     } else {
-      // If body doesn't exist yet, wait for it
       document.addEventListener('DOMContentLoaded', () => {
         observer.observe(document.body, {
           childList: true,
@@ -207,15 +208,118 @@ export const HIDE_FOOTER_SCRIPT = `
       });
     }
 
-    // Optional: Keep observer running longer or indefinitely
-    // setTimeout(() => observer.disconnect(), 30000); // Increase or remove
-
   } catch (e) {
-    console.log("Footer script error:", e);
+    console.log("Hide script error:", e);
   }
 })();
 true;
 `;
+// export const HIDE_FOOTER_SCRIPT = `
+// (function() {
+//   try {
+//     const url = window.location.href.toLowerCase();
+
+//     // 🚫 Skip checkout
+//     if (url.includes('checkout')) return;
+
+//     // ✅ IMMEDIATE HIDE - This runs before DOM is fully loaded
+//     const selectors = [
+//       'footer',
+//       '.footer',
+//       '#footer',
+//       '.shopify-section-footer',
+//       '[role="contentinfo"]'
+//     ];
+
+//     function isImportant(el) {
+//       if (!el) return true;
+
+//       const className = el.className?.toLowerCase() || '';
+
+//       // 🛡️ Protect important UI only (not everything)
+//       if (
+//         className.includes('cart') ||
+//         className.includes('drawer') ||
+//         className.includes('modal') ||
+//         className.includes('rebuy')
+//       ) {
+//         return true;
+//       }
+
+//       return false;
+//     }
+
+//     function hideFooters() {
+//       selectors.forEach(selector => {
+//         document.querySelectorAll(selector).forEach(el => {
+//           if (!el) return;
+//           if (isImportant(el)) return;
+
+//           // ✅ Force hide with multiple methods
+//           el.style.setProperty('display', 'none', 'important');
+
+//           // Also hide any parent sections that might contain only the footer
+//           let parent = el.parentElement;
+//           while (parent && parent.classList) {
+//             if (parent.classList.contains('shopify-section')) {
+//               const hasOtherContent = Array.from(parent.children).some(
+//                 child => child !== el && child.offsetHeight > 0
+//               );
+//               if (!hasOtherContent) {
+//                 parent.style.setProperty('display', 'none', 'important');
+//               }
+//             }
+//             parent = parent.parentElement;
+//           }
+//         });
+//       });
+//     }
+
+//     // 🚀 CRITICAL: Hide immediately if elements already exist
+//     if (document.documentElement) {
+//       hideFooters();
+//     }
+
+//     // Run on DOMContentLoaded and load
+//     document.addEventListener('DOMContentLoaded', hideFooters);
+//     window.addEventListener('load', hideFooters);
+
+//     // Also run after a short delay to catch lazy-loaded footers
+//     setTimeout(hideFooters, 0);
+//     setTimeout(hideFooters, 100);
+//     setTimeout(hideFooters, 500);
+
+//     // Observe dynamic changes
+//     let timeout;
+//     const observer = new MutationObserver(() => {
+//       clearTimeout(timeout);
+//       timeout = setTimeout(hideFooters, 50); // Faster response
+//     });
+
+//     if (document.body) {
+//       observer.observe(document.body, {
+//         childList: true,
+//         subtree: true
+//       });
+//     } else {
+//       // If body doesn't exist yet, wait for it
+//       document.addEventListener('DOMContentLoaded', () => {
+//         observer.observe(document.body, {
+//           childList: true,
+//           subtree: true
+//         });
+//       });
+//     }
+
+//     // Optional: Keep observer running longer or indefinitely
+//     // setTimeout(() => observer.disconnect(), 30000); // Increase or remove
+
+//   } catch (e) {
+//     console.log("Footer script error:", e);
+//   }
+// })();
+// true;
+// `;
 // export const HIDE_FOOTER_SCRIPT = `
 // (function() {
 //   try {

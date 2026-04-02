@@ -88,54 +88,26 @@
 //     zIndex: 1,
 //   },
 // });
-import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  View
-} from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 
 export type HeaderProps = {
-  title: string;
-  onRefresh: () => void;
   loading?: boolean;
-  colors?: [string, string];
 };
 
-export default function Header({
-  title,
-  onRefresh,
-  loading = false,
-  colors = ["#4facfe", "#00f2fe"],
-}: HeaderProps) {
+export default function Header({ loading = false }: HeaderProps) {
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={colors}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.header}
-      >
-        {/* Left Spacer (for perfect centering) */}
-        <View style={styles.side} />
+      <View style={styles.header}>
+        {/* Logo */}
+        <Image
+          source={require("@/assets/images/Giant_Logo_854x243.png")} // 👈 your image path
+          style={styles.logo}
+          resizeMode="contain"
+        />
+      </View>
 
-        {/* Title */}
-        <Text numberOfLines={1} style={styles.title}>
-          {title}
-        </Text>
-
-        {/* Refresh Button */}
-        {/* <TouchableOpacity onPress={onRefresh} style={styles.refreshButton}>
-          {loading ? (
-            <ActivityIndicator size="small" color="#fff" />
-          ) : (
-            <Ionicons name="refresh" size={18} color="#fff" />
-          )}
-        </TouchableOpacity> */}
-      </LinearGradient>
-
-      {/* Optional subtle loader bar */}
+      {/* Optional loader */}
       {loading && <View style={styles.loadingBar} />}
     </View>
   );
@@ -144,43 +116,36 @@ export default function Header({
 const styles = StyleSheet.create({
   container: {
     zIndex: 10,
+    backgroundColor: "#fff",
   },
+
   header: {
-    height: 55,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    borderBottomLeftRadius: 2,
-    borderBottomRightRadius: 2,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 6,
-  },
-  side: {
-    width: 40,
-  },
-  title: {
-    flex: 1,
-    textAlign: "center",
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#fff",
-    letterSpacing: 0.5,
-  },
-  refreshButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.25)",
+    height: 60,
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 16,
+    backgroundColor: "#fff",
+
+    // shadow (same feel as before)
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 4,
   },
+
+  logo: {
+    maxHeight: 100, // from your CSS
+    width: "100%",
+    height: 40,
+
+    // mimic object-fit + center
+    resizeMode: "contain",
+  },
+
   loadingBar: {
     height: 3,
-    backgroundColor: "#00f2fe",
+    backgroundColor: "#000",
     width: "100%",
   },
 });
