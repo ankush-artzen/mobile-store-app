@@ -9,3 +9,9 @@ export const cartState = {
   seenByTab: {} as Record<string, number>,
   suppressCartSignalUntil: 0,
 };
+
+/** Bump global cart version and mark the WebView tab that fired the event as already up to date. */
+export function onCartUpdatedFromWebView(sourceTabKey: string) {
+  cartState.version = (cartState.version || 0) + 1;
+  cartState.seenByTab[sourceTabKey] = cartState.version;
+}

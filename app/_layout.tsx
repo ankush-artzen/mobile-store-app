@@ -7,8 +7,6 @@ import {
 import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import "react-native-reanimated";
-
 import { useEffect, useState } from "react";
 import {
   Animated,
@@ -18,6 +16,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import "react-native-reanimated";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -38,7 +37,14 @@ export default function RootLayout() {
   const [loading, setLoading] = useState(true);
   const [isDown, setIsDown] = useState(false);
   const [message, setMessage] = useState("");
+  // const [isOffline, setIsOffline] = useState(false);
+  // useEffect(() => {
+  //   const unsubscribe = NetInfo.addEventListener((state) => {
+  //     setIsOffline(!state.isConnected);
+  //   });
 
+  //   return () => unsubscribe();
+  // }, []);
   useEffect(() => {
     checkServer();
   }, []);
@@ -67,6 +73,9 @@ export default function RootLayout() {
       setLoading(false);
     }
   };
+  // if (isOffline) {
+  //   return <NoInternet onRetry={checkServer} isRetrying={isDown} />;
+  // }
 
   if (loading) {
     return (
